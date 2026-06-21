@@ -1,0 +1,24 @@
+Abstract
+
+Community acquired pneumonia remains a common cause of hospitalization.
+
+Introduction
+
+Early diagnosis and appropriate antibiotics reduce morbidity.
+
+Methods
+
+This review summarizes clinical diagnosis, severity scores, and initial therapy.
+
+Results
+
+Risk stratification supports outpatient or inpatient decisions.
+
+Discussion
+
+Local epidemiology and patient comorbidities should guide therapy.
+
+References
+
+Smith J. Pneumonia review. Journal of Clinical Medicine. DOI: 10.1000/example.
+

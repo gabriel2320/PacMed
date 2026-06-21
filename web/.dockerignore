@@ -1,0 +1,8 @@
+node_modules
+.next
+out
+.turbo
+src-tauri/target
+src-tauri/gen
+*.tsbuildinfo
+npm-debug.log*

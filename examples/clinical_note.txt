@@ -1,0 +1,15 @@
+EPICRISIS
+
+Paciente de prueba: Persona Sintetica
+RUN: 12.345.678-5
+Fecha ingreso: 01/06/2026
+Fecha alta: 03/06/2026
+
+Diagnostico: neumonia adquirida en la comunidad
+Antecedentes: hipertension arterial
+Medicamentos: amoxicilina/acido clavulanico
+Laboratorio: creatinina 1.2 mg/dL
+Alergias: sin alergias conocidas
+Procedimientos: radiografia de torax
+Indicaciones: control ambulatorio y signos de alarma
+Plan: completar tratamiento antibiotico

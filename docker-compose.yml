@@ -1,0 +1,58 @@
+name: pacmed
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: pacmed-postgres
+    environment:
+      POSTGRES_USER: pacmed
+      POSTGRES_PASSWORD: pacmed
+      POSTGRES_DB: pacmed
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - pacmed-postgres-data:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pacmed -d pacmed"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    container_name: pacmed-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://pacmed:pacmed@postgres:5432/pacmed
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2}
+      PACMED_RUT_HASH_SECRET: ${PACMED_RUT_HASH_SECRET:-pacmed-local-dev}
+      PACMED_STORE_PLAIN_RUT: ${PACMED_STORE_PLAIN_RUT:-false}
+      PACMED_HOST_REPOMED_WINDOWS_ROOT: "${PACMED_HOST_REPOMED_WINDOWS_ROOT:-C:\\PacMed\\data}"
+      PACMED_HOST_REPOMED_MOUNT: "${PACMED_HOST_REPOMED_MOUNT:-/host/repomed}"
+    ports:
+      - "127.0.0.1:18000:8000"
+    volumes:
+      - ${PACMED_INPUT_DIR:-./examples}:/data:ro
+      - "${PACMED_REPOMED_DIR:-./examples}:/host/repomed:ro"
+      - ./out:/app/out
+
+  web:
+    build:
+      context: ./web
+    container_name: pacmed-web
+    depends_on:
+      - api
+    environment:
+      PACMED_API_URL: http://api:8000
+      NEXT_PUBLIC_PACMED_API_URL: http://127.0.0.1:18000
+    ports:
+      - "127.0.0.1:13000:3000"
+
+volumes:
+  pacmed-postgres-data:
